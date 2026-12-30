@@ -54,6 +54,8 @@
 	.notice-error { background: var(--bad-soft); }
 	.notice-warning { background: var(--warn-soft); }
 	.notice p { color: inherit; }
+	.notice.is-dismissible { padding-right: 48px; }
+	.notice-dismiss { display: flex; align-items: center; justify-content: center; top: 4px; right: 4px; width: 36px; height: 36px; margin: 0; padding: 0; }
 
 	/* Buttons and fields. */
 	.button {
@@ -342,7 +344,8 @@
 		.ak-now { grid-template-columns: 1fr 1fr; }
 		.ak-now.is-best { grid-template-columns: repeat(3, 1fr); }
 		.ak-now.is-best .is-wide { grid-column: 1 / -1; }
-		.ak-cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
+		.ak-cols { grid-template-columns: minmax(0, 1fr); }
+		.ak-cols > .ak-box:not(:last-child) { margin-bottom: 0; }
 		.ak-form { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 		.ak-form > :not(.ak-sections) { grid-column: 1; }
 		.ak-sections { flex-direction: row; position: static; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: 3px; border-radius: var(--r-control); background: #e8ebf0; }
@@ -354,6 +357,7 @@
 		input:is([type="text"], [type="number"], [type="password"], [type="email"], [type="search"], [type="url"], [type="time"], [type="date"]), select, textarea { font-size: 16px; }
 		.ak-seg.is-filter { flex-wrap: wrap; }
 		.ak-tick { width: 44px; height: 44px; margin: -4px -8px -4px -10px; }
+		.notice-dismiss { width: 44px; height: 44px; }
 		.ak-all { min-height: 44px; }
 		.ak-tabs { gap: 24px; margin-top: 0; }
 		.ak-box, .ak-need { padding-left: 16px; padding-right: 16px; }

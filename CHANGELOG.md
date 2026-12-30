@@ -16,6 +16,7 @@ More parts for screens with long settings and lists. The look is the one of 0.3.
 - `wrap ak is-part` for a few parts inside another screen, such as a box in the editor or a popup.
 
 ### Fixed
+- The button that closes a notice is 36 px, and 44 px on a phone.
 - Two cards side by side (`ak-cols`) have the usual space between them when they stack on a phone, not twice as much.
 - Help text (`p.description`) below a control has 10 px of space, also outside a settings table.
 - `ak-seg is-filter` shows all its choices on a phone. The arrow of a row is 36 px wide, as the rules ask. A pill in a stacked table keeps its own width. In the strip a text without a picture starts below its label.
