@@ -351,6 +351,7 @@
 			}
 			showAround( root, e.target );
 		}, true );
+		goToRow( root, window.location.hash ); // A link on another page, or on this one before a filter, named a row.
 	}
 
 	function ready() {
@@ -374,6 +375,7 @@
 				if ( fromAddress( root ) ) {
 					openPanel( root, fromAddress( root ) );
 				}
+				goToRow( root, window.location.hash );
 			} );
 		} );
 	}

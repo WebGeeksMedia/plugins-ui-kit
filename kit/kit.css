@@ -100,7 +100,7 @@
 
 	/* Segmented switch: filters, periods, ranks. One line, it scrolls when it is too long. */
 	.ak-seg { display: inline-flex; gap: 2px; max-width: 100%; padding: 3px; overflow-x: auto; border-radius: var(--r-control); background: #e8ebf0; scrollbar-width: none; }
-	.ak-seg-item { display: inline-flex; align-items: center; flex: none; gap: 6px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 7px; background: none; color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .12s, color .12s; }
+	.ak-seg-item { display: inline-flex; align-items: center; flex: none; gap: 6px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: none; color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .12s, color .12s; }
 	.ak-seg-item:hover { color: var(--ink); }
 	.ak-seg-item:focus-visible { outline-offset: -2px; }
 	.ak-seg-item:is([aria-pressed="true"], [aria-current]) { background: #fff; box-shadow: var(--lift-2); color: var(--ink); font-weight: 600; }
@@ -385,6 +385,7 @@
 		.ak-stack tbody th { display: block; padding-bottom: 6px; font-size: 15px; }
 		.ak-stack tbody td::before { color: var(--ink-3); font-size: 13px; font-weight: 400; }
 		.ak-stack tbody td[data-label]::before { content: attr(data-label); }
+		.ak-stack tbody td:not([data-label]) { display: block; }
 		.ak-stack tbody td:empty { display: none; }
 		.ak-stack tbody td > .ak-pill { justify-self: start; }
 		.ak-stack .ak-num { min-width: 0; padding-left: 0; text-align: left; white-space: normal; }

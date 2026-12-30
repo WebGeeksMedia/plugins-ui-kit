@@ -16,6 +16,8 @@ More parts for screens with long settings and lists. The look is the one of 0.3.
 - `wrap ak is-part` for a few parts inside another screen, such as a box in the editor or a popup.
 
 ### Fixed
+- An address that names a row (`#row-id`) opens that row when the page loads, so a link still works when a filter needs a new page.
+- `ak-seg-item` is 36 px high with a mouse, as the rules ask. In a stacked table a cell without `data-label` has the full width.
 - A label in `ak-kv` does not break inside a word, and the Save bar does not cover the field that gets the keyboard.
 - The button that closes a notice is 36 px, and 44 px on a phone.
 - Two cards side by side (`ak-cols`) have the usual space between them when they stack on a phone, not twice as much.
