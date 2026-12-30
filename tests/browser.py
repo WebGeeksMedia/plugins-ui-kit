@@ -59,8 +59,18 @@ with sync_playwright() as p:
     check("no closes it and the keyboard is back on the button", not seen("#ask-1") and g.evaluate("document.activeElement.dataset.akOpen") == "ask-1")
     g.click("[data-ak-only=bad]")
     check("a filter leaves its rows", seen("#many-1") and not seen("#many-2") and not seen(".ak-found"))
+
+    def state():
+        return g.evaluate("[document.querySelector('.ak-all input').checked, document.querySelector('.ak-all input').indeterminate, document.querySelectorAll('.ak-tick input:checked').length]")
+
+    g.locator(".ak-all input").check()
+    check("all ticks the rows a filter left, and none it hides", state() == [True, False, 1])
+    g.click(".ak-all")
+    check("and a second press clears them", state() == [False, False, 0])
+    g.click(".ak-all")
     g.click("[data-ak-only=wait]")
     check("and says when none is left", seen(".ak-found") and not seen("#many-1"))
+    check("a row that a filter hides is not selected any more", state() == [False, False, 0] and not seen(".ak-chosen"))
     g.click("[data-ak-only=all]")
     g.click(".ak-all")
     check("all ticks all", g.locator(".ak-tick input:checked").count() == 2)
@@ -82,6 +92,12 @@ with sync_playwright() as p:
     g.click("text=Save settings")
     check("a value the browser refuses opens its closed part", seen("#n"))
     g.fill("#n", "5")
+    g.evaluate("document.querySelector('#k').value = ''; document.querySelector('#k').required = true")
+    if seen("#k"):
+        g.click("[data-ak-open=new-key]")
+    g.click("text=Save settings")
+    check("and closed fields", seen("#k") and g.locator("[data-ak-open=new-key]").get_attribute("aria-expanded") == "true" and g.evaluate("document.activeElement.id") == "k")
+    g.evaluate("document.querySelector('#k').required = false")
     g.evaluate("""() => { const f = document.querySelector('form'); window.sent = 0; document.addEventListener('submit', e => { window.sent += e.defaultPrevented ? 0 : 1; }); f.target = 'elsewhere'; }""")
     with g.context.expect_page() as other:
         g.click("text=Save settings")

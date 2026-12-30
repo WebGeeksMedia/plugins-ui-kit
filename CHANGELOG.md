@@ -7,8 +7,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 More parts for screens with long settings and lists. The look is the one of 0.3.0, and a plugin that has it needs no other HTML.
 
 ### Added
-- `ak-ask` with `data-ak-open` and `data-ak-close`: a question in the page, in place of the browser's own dialog. `ak-extra` with the same attributes for fields that open.
-- `data-ak-list` with `data-ak-only` and `data-ak-is`: a filter for rows that are on the page already, and `ak-found` for when none is left.
+- `ak-ask` with `data-ak-open` and `data-ak-close`: a question in the page, in place of the browser's own dialog. `ak-extra` with the same attributes for fields that open, also when the browser refuses a value in them.
+- `data-ak-list` with `data-ak-only` and `data-ak-is`: a filter for rows that are on the page already, and `ak-found` for when none is left. A row that the filter hides loses its tick.
 - `ak-tick`, `ak-all` and `ak-chosen`: many rows at once.
 - `ak-line`, `ak-unit`, `ak-short`, `ak-wide`: a saved key beside its test, a number beside its unit.
 - `ak-fold` and `ak-help` for help text, `ak-sub` for a second line in a cell, `ak-back` for the way back to a list.

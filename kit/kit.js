@@ -146,6 +146,20 @@
 		} );
 	}
 
+	/** Opens the closed fields around a control, so that the browser can say what is wrong with it. */
+	function showAround( root, control ) {
+		var box = control.closest( '.ak-extra' );
+		while ( box ) {
+			box.classList.add( 'is-open' );
+			each( root, '[data-ak-open]', function ( b ) {
+				if ( b.getAttribute( 'data-ak-open' ) === box.id ) {
+					b.setAttribute( 'aria-expanded', 'true' );
+				}
+			} );
+			box = box.parentNode.closest( '.ak-extra' );
+		}
+	}
+
 	/** Shows only the rows of a list that carry the word of the pressed button. "all" shows every row. */
 	function only( button ) {
 		var word = button.getAttribute( 'data-ak-only' );
@@ -165,6 +179,10 @@
 		each( list, '.ak-found', function ( f ) {
 			f.hidden = n > 0;
 		} );
+		each( list, '[data-ak-is][hidden] .ak-tick input', function ( c ) { // Nothing is done with a row nobody sees.
+			c.checked = false;
+		} );
+		count( list );
 	}
 
 	/** Says how many rows are ticked, and shows what can be done with them. */
@@ -173,7 +191,7 @@
 		var all = list.querySelector( '.ak-all input' );
 		var boxes = 0;
 		each( list, '.ak-tick input', function ( c ) {
-			boxes++;
+			boxes += c.closest( '[data-ak-is][hidden]' ) ? 0 : 1;
 			n += c.checked ? 1 : 0;
 		} );
 		if ( all ) {
@@ -195,7 +213,7 @@
 		}
 		if ( e.target.closest( '.ak-all' ) ) {
 			each( list, '.ak-tick input', function ( c ) {
-				c.checked = e.target.checked && ! c.closest( '[hidden]' );
+				c.checked = e.target.checked && ! c.closest( '[data-ak-is][hidden]' );
 			} );
 		}
 		count( list );
@@ -325,12 +343,13 @@
 			b.setAttribute( 'aria-expanded', box && box.classList.contains( 'is-open' ) ? 'true' : 'false' );
 		} );
 		root.addEventListener( 'submit', sent );
-		// A value the browser refuses may stand in a part that is closed.
+		// A value the browser refuses may stand in a part or in fields that are closed.
 		root.addEventListener( 'invalid', function ( e ) {
 			var p = e.target.closest( '[data-ak-part].is-closed' );
 			if ( p ) {
 				openPart( root, p.getAttribute( 'data-ak-part' ) );
 			}
+			showAround( root, e.target );
 		}, true );
 	}
 
