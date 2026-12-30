@@ -342,7 +342,7 @@
 		.ak-now { grid-template-columns: 1fr 1fr; }
 		.ak-now.is-best { grid-template-columns: repeat(3, 1fr); }
 		.ak-now.is-best .is-wide { grid-column: 1 / -1; }
-		.ak-cols { grid-template-columns: minmax(0, 1fr); }
+		.ak-cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
 		.ak-form { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 		.ak-form > :not(.ak-sections) { grid-column: 1; }
 		.ak-sections { flex-direction: row; position: static; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: 3px; border-radius: var(--r-control); background: #e8ebf0; }
