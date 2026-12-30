@@ -16,6 +16,7 @@ More parts for screens with long settings and lists. The look is the one of 0.3.
 - `wrap ak is-part` for a few parts inside another screen, such as a box in the editor or a popup.
 
 ### Fixed
+- A label in `ak-kv` does not break inside a word, and the Save bar does not cover the field that gets the keyboard.
 - The button that closes a notice is 36 px, and 44 px on a phone.
 - Two cards side by side (`ak-cols`) have the usual space between them when they stack on a phone, not twice as much.
 - Help text (`p.description`) below a control has 10 px of space, also outside a settings table.
