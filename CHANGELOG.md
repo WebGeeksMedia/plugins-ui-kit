@@ -16,6 +16,7 @@ More parts for screens with long settings and lists. The look is the one of 0.3.
 - `wrap ak is-part` for a few parts inside another screen, such as a box in the editor or a popup.
 
 ### Fixed
+- Help text (`p.description`) below a control has 10 px of space, also outside a settings table.
 - `ak-seg is-filter` shows all its choices on a phone. The arrow of a row is 36 px wide, as the rules ask. A pill in a stacked table keeps its own width. In the strip a text without a picture starts below its label.
 
 ## [0.3.0] - 2026-12-30

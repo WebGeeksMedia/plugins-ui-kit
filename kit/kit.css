@@ -241,8 +241,11 @@
 
 	/* One line of controls: what is saved and its test, or a number and its unit. */
 	.ak-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-height: 38px; }
+	.ak-line + .ak-line { margin-top: 10px; }
 	.ak-line code { padding: 2px 8px; border-radius: 6px; background: var(--hover); color: var(--ink-2); font-size: 13px; overflow-wrap: anywhere; }
 	.ak-unit { color: var(--ink-3); font-size: 13px; }
+	/* Help below a control, also outside a settings table. */
+	:is(.ak-seg, .button, select, input, textarea) + p.description, :is(.ak-line, .ak-choices, .ak-wide) + .description { display: block; margin: 10px 0 0; }
 	.ak-short { width: 88px; }
 	.ak-wide { width: 100%; max-width: 560px; }
 
@@ -310,7 +313,7 @@
 	.form-table th { width: auto; padding: 8px 0 0; text-align: left; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.5; }
 	.form-table td { margin: 0; padding: 0; }
 	.form-table td > br { display: none; }
-	.form-table .description { max-width: 68ch; margin: 8px 0 0; }
+	.form-table .description { max-width: 68ch; margin: 10px 0 0; }
 	.form-table td > label { display: flex; align-items: flex-start; gap: 10px; max-width: 72ch; margin: 0 0 6px !important; padding: 7px 0; line-height: 1.5; }
 	.form-table td > label:last-child { margin-bottom: 0 !important; }
 
