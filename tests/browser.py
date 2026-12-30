@@ -1,0 +1,106 @@
+"""The script and the look, in Chrome, on the demo page. Usage: python3 tests/browser.py [folder for pictures]"""
+import functools
+import http.server
+import sys
+import threading
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+bad = 0
+
+
+def check(name, ok):
+    global bad
+    print("ok  " if ok else "FAIL", name)
+    bad += 0 if ok else 1
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+URL = f"http://127.0.0.1:{server.server_port}/demo/index.html"
+
+with sync_playwright() as p:
+    b = p.chromium.launch(channel="chrome")
+    g = b.new_page(viewport={"width": 1280, "height": 900})
+    errors = []
+    g.on("pageerror", lambda e: errors.append(str(e)))
+    seen = lambda s: g.locator(s).is_visible()  # noqa: E731
+    g.goto(URL)
+    check("the first panel is open, whatever it is called", seen("#overview") and not seen("#results") and not seen("#setup"))
+    g.goto(URL + "#setup")
+    g.reload()
+    check("the address opens a panel", seen("#setup") and not seen("#overview") and g.locator(".ak-tabs [aria-current]").inner_text() == "Settings")
+    g.goto(URL + "#nothing")
+    g.reload()
+    check("an address that names no panel opens the first one", seen("#overview"))
+    c = g.locator("[aria-controls=r1]")
+    c.focus()
+    g.keyboard.press("Enter")
+    check("a row opens with the keyboard", seen("#r1") and c.get_attribute("aria-expanded") == "true")
+    g.click("h4 >> nth=0")
+    check("and closes with a click on it", not seen("#r1") and c.get_attribute("aria-expanded") == "false")
+    g.click("text=See what happened")
+    check("a link opens the row it names and the keyboard goes there", seen("#r2") and g.evaluate("document.activeElement.getAttribute('aria-controls')") == "r2" and g.locator("#row-2").bounding_box()["y"] < 900)
+    g.evaluate("document.querySelector('#row-2').hidden = document.querySelector('#row-2').parentNode.hidden = true")
+    g.click("text=See what happened")
+    check("a second press leaves it open, and shows it when a filter had hidden it", seen("#r2"))
+    g.click("text=Results")
+    g.click("[data-ak-view=month] [data-ak-to=year]")
+    check("a view opens and the keyboard stays on its button", seen("[data-ak-view=year]") and not seen("[data-ak-view=month]") and g.evaluate("document.activeElement.dataset.akTo") == "year")
+    g.click("text=Add it in Settings")
+    check("a link opens a panel and a part of it", seen("#n") and not seen("[data-ak-part=general]"))
+    g.reload()
+    check("the part is remembered", seen("#n"))
+    check("nothing is changed yet", seen("[data-ak-saved]") and not seen("[data-ak-changed]"))
+    g.fill("#n", "50")
+    check("the Save bar says that something is", seen("[data-ak-changed]") and not seen("[data-ak-saved]"))
+    g.click("[data-ak-to-part=general]")
+    g.click("text=Save settings")
+    check("a value the browser refuses opens its closed part", seen("#n"))
+    g.fill("#n", "5")
+    g.evaluate("""() => { const f = document.querySelector('form'); window.sent = 0; document.addEventListener('submit', e => { window.sent += e.defaultPrevented ? 0 : 1; }); f.target = 'elsewhere'; }""")
+    with g.context.expect_page() as other:
+        g.click("text=Save settings")
+    g.click("text=Save settings", force=True)
+    check("a second press on Save sends nothing", g.evaluate("window.sent") == 1 and g.locator(".ak-savebar .button").get_attribute("aria-busy") == "true")
+    other.value.close()
+    check("the switch is one only with its class", g.evaluate("[...document.querySelectorAll('input[type=checkbox]')].map(e=>getComputedStyle(e).appearance)") == ["none", "auto"])
+
+    # Two screens on one page, and a second copy of the script.
+    g.goto(URL)
+    g.evaluate("""() => { const w = document.querySelector('.wrap.ak'); const n = w.cloneNode(true); n.dataset.akName = 'other';
+        n.querySelectorAll('[id]').forEach(e => e.id = 'b-' + e.id); n.querySelectorAll('.ak-tabs a').forEach(a => a.href = '#b-' + a.hash.slice(1));
+        const html = '<!doctype html>' + document.documentElement.outerHTML.replace(/ data-ak="ready"/, '').replace('</body>', n.outerHTML + '<script src="../kit/kit.js"></' + 'script></body>'); document.open(); document.write(html); document.close(); }""")
+    g.wait_for_selector("#b-overview")
+    g.wait_for_function("document.documentElement.dataset.ak === 'ready'")
+    g.click(".wrap.ak >> nth=1 >> text=Settings")
+    check("one screen leaves the other alone", seen("#overview") and seen("#b-setup") and not seen("#setup"))
+    g.locator("[aria-controls=r1]").first.click()
+    check("a second copy of the script does not undo a click", seen("#r1"))
+    check("no errors", not errors or print(errors))
+
+    for w in (320, 375, 768, 1280):
+        g.set_viewport_size({"width": w, "height": 900})
+        for tab in ("overview", "results", "setup"):
+            g.goto(URL + "#" + tab)
+            g.reload()
+            over = g.evaluate("[...document.querySelectorAll('.ak *')].filter(e=>e.offsetParent&&!e.closest('.ak-scroll,.ak-seg,.ak-sections,.ak-tabs,.screen-reader-text')&&e.getBoundingClientRect().right>(e.closest('.ak-box,.ak-need,.ak-now')||document.body).getBoundingClientRect().right+1).length")
+            check(f"{tab} fits in {w} px", over == 0)
+            if len(sys.argv) > 1:
+                g.screenshot(path=f"{sys.argv[1]}/kit-{w}-{tab}.png", full_page=True)
+    label = g.evaluate("getComputedStyle(document.querySelector('.ak-stack td'),'::before').content")
+    check("a wide screen shows no labels in the cells", label in ("none", "normal"))
+    n = b.new_context(java_script_enabled=False).new_page()
+    n.goto(URL)
+    check("without JavaScript a row's title keeps the wide column", n.evaluate("document.querySelector('.ak-row .ak-body').offsetWidth") > 400)
+    check("without JavaScript everything shows", all(n.locator(s).is_visible() for s in ("#overview", "#results", "#setup", "#r1", "[data-ak-part=limits]")) and n.locator(".ak-needs-script:visible").count() == 0)
+    b.close()
+print(f"\n{bad} FAILED" if bad else "\nAll passed")
+sys.exit(1 if bad else 0)
