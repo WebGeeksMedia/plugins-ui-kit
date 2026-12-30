@@ -2,6 +2,22 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/). A change that asks a plugin to change its HTML raises the first number, or the middle one while it is 0.
 
+## [0.4.0] - 2026-12-30
+
+More parts for screens with long settings and lists. The look is the one of 0.3.0, and a plugin that has it needs no other HTML.
+
+### Added
+- `ak-ask` with `data-ak-open` and `data-ak-close`: a question in the page, in place of the browser's own dialog. `ak-extra` with the same attributes for fields that open.
+- `data-ak-list` with `data-ak-only` and `data-ak-is`: a filter for rows that are on the page already, and `ak-found` for when none is left.
+- `ak-tick`, `ak-all` and `ak-chosen`: many rows at once.
+- `ak-line`, `ak-unit`, `ak-short`, `ak-wide`: a saved key beside its test, a number beside its unit.
+- `ak-fold` and `ak-help` for help text, `ak-sub` for a second line in a cell, `ak-back` for the way back to a list.
+- `button is-danger` for what cannot be undone, `ak-choices is-many` for three or more cards.
+- `wrap ak is-part` for a few parts inside another screen, such as a box in the editor or a popup.
+
+### Fixed
+- `ak-seg is-filter` shows all its choices on a phone. The arrow of a row is 36 px wide, as the rules ask. A pill in a stacked table keeps its own width. In the strip a text without a picture starts below its label.
+
 ## [0.3.0] - 2026-12-30
 
 The first public version. The rules are in `DESIGN.md`.

@@ -13,7 +13,7 @@ We made it for our own plugins. You are welcome to use it in yours, free or paid
 
 ## Use it in your plugin
 
-1. Clone this repo and check out a version: `git checkout v0.3.0`.
+1. Clone this repo and check out a version: `git checkout v0.4.0`.
 2. Copy `kit/kit.css` and `kit/kit.js` into your plugin, for example into `assets/kit/`. Or let the tool do it, which also adds a small test that notices when the copy was edited:
 
    ```
@@ -56,7 +56,7 @@ A plugin may stay on an older version as long as it likes. Its own test (`php te
    ```
 
 3. Give the screen `class="wrap my-plugin ak"` and `data-ak-name="my-plugin"`, and take the HTML of each part from the demo page. It can be done part by part: what has no `ak-` class keeps its old look, apart from WordPress's own buttons, fields and tables, which change at once.
-4. Keep the plugin's own script. The kit does tabs, parts of a form, views and rows, and nothing else.
+4. Keep the plugin's own script. The kit does what the table below says, and nothing else.
 
 | Attribute | What it does |
 |---|---|
@@ -66,6 +66,10 @@ A plugin may stay on an older version as long as it likes. Its own test (`php te
 | `ak-row` > `ak-main` with a `button.ak-caret`, then `ak-detail` | A row that opens |
 | `<a href="#row-id" data-ak-to-row>` | Opens the row with that `id` and puts the keyboard there |
 | `data-ak-saved` and `data-ak-changed` in an `ak-savebar` | What the bar says before and after something was changed |
+| `<button data-ak-open="id">` with an `ak-ask` or `ak-extra` of that `id`, and `data-ak-close` inside it | A question in the page, or fields that open. The keyboard goes there and comes back |
+| `data-ak-list` around `data-ak-only="word"` buttons and rows with `data-ak-is="word other"` | A filter. The word `all` shows every row |
+| `ak-tick` in a row, `ak-all`, and `data-ak-count="%d selected"` in an `ak-chosen` | Many rows at once, inside a `data-ak-list` |
+| `is-part` beside `wrap ak` | A few parts inside another screen, without a page of their own |
 | `ak-needs-script` | Hidden when there is no JavaScript |
 | `ak-stack` on a table, `data-label` on its cells | Blocks in place of columns on a phone |
 
