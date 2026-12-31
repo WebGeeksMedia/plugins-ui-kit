@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/). A change that asks a plugin to change its HTML raises the first number, or the middle one while it is 0.
 
+## [0.4.1] - 2026-12-31
+
+### Fixed
+- A notice that another plugin draws itself (`notice` with a class of its own, no `notice-success` and the like) keeps its own border, space and parts. Before, a colored edge could stand outside the card and the button that closes it could stick out on the right.
+
 ## [0.4.0] - 2026-12-30
 
 More parts for screens with long settings and lists. The look is the one of 0.3.0, and a plugin that has it needs no other HTML.

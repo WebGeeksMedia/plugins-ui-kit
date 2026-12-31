@@ -60,6 +60,16 @@ with sync_playwright() as p:
     close = g.locator(".notice-dismiss").bounding_box()
     g.evaluate("document.querySelector('.notice-dismiss').remove()")
     check("the button that closes a notice is big enough", close["width"] >= 36 and close["height"] >= 36)
+    g.evaluate("""() => {
+        const own = document.createElement('style');
+        own.textContent = '.own-notice { position: relative; border: 1px solid #ccc; border-left-width: 4px; padding: 0 } .own-notice::before { content: ""; position: absolute; top: 0; bottom: 0; left: -4px; width: 4px } .own-close { position: absolute; top: 0; right: 1px; width: 20px; height: 20px; padding: 9px }';
+        document.head.prepend(own);
+        document.querySelector('.notice').insertAdjacentHTML('afterend', '<div class="notice own-notice" id="own"><i class="own-close"></i><p>Theirs.</p></div><div class="notice" id="plain"><p>Plain.</p></div>');
+    }""")
+    look = g.evaluate("(() => { const s = (i) => getComputedStyle(document.querySelector(i)); return [s('#own').borderLeftWidth, document.querySelector('.own-close').offsetWidth, s('#plain').borderLeftWidth, s('#plain').backgroundColor, s('.notice-success').backgroundColor]; })()")
+    g.evaluate("document.querySelectorAll('#own, #plain').forEach((n) => n.remove())")
+    check("a notice that another plugin draws keeps its edge and its button", look[:2] == ["4px", 38])
+    check("a plain notice is a white card, and a type keeps its color", look[2:] == ["0px", "rgb(255, 255, 255)", "rgb(233, 249, 240)"])
     g.click("[aria-controls=m1]")
     space = g.evaluate("document.querySelector('#m1 .description').getBoundingClientRect().top - document.querySelector('#which').getBoundingClientRect().bottom")
     check("help below a control keeps its distance outside a settings table too", 10 <= space <= 14)

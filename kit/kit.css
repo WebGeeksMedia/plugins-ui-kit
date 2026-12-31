@@ -1,5 +1,5 @@
 /*
- * Plugins UI Kit 0.4.0: the look of our plugin screens in wp-admin.
+ * Plugins UI Kit 0.4.1: the look of our plugin screens in wp-admin.
  *
  * This is a copy. Change it in the kit and copy it again, never here: a check
  * in every plugin refuses an edited copy.
@@ -38,7 +38,7 @@
 	font: 14px/1.5 Geist, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 	color: var(--ink); background: var(--page); accent-color: var(--accent); caret-color: var(--accent);
 
-	*, *::before, *::after { box-sizing: border-box; }
+	:where(:not(.notice *)), :where(:not(.notice *))::before, :where(:not(.notice *))::after { box-sizing: border-box; }
 	> * { max-width: 1240px; }
 	[hidden] { display: none !important; }
 	::selection { background: var(--accent-mid); }
@@ -49,7 +49,10 @@
 	a { color: var(--accent-dark); font-weight: 500; text-underline-offset: 3px; }
 	.description, .ak-muted { color: var(--ink-3); font-size: 13px; }
 	.wp-header-end { margin: 0; border: 0; }
-	.notice { margin: 0 0 16px; padding: 6px 20px; border: 0; border-radius: var(--r-panel); background: var(--card); box-shadow: var(--lift-2); color: var(--ink); }
+	/* WordPress puts the notices of every plugin on the page. One with a type, or with no class of its own, is dressed here. Any other draws itself: it keeps its border, space and parts, and only gets our corners and distance. */
+	.notice { margin: 0 0 16px; border-radius: var(--r-panel); color: var(--ink); }
+	.notice:where(.notice-success, .notice-error, .notice-warning, .notice-info, .updated, .error, [class="notice"], [class="notice is-dismissible"], [class="notice inline"]) { padding: 6px 20px; border: 0; background: var(--card); box-shadow: var(--lift-2); }
+	.notice:where(:not(.notice-success, .notice-error, .notice-warning, .notice-info, .updated, .error, [class="notice"], [class="notice is-dismissible"], [class="notice inline"])) { box-shadow: none; clip-path: inset(0 round var(--r-panel)); }
 	.notice-success { background: var(--good-soft); }
 	.notice-error { background: var(--bad-soft); }
 	.notice-warning { background: var(--warn-soft); }
