@@ -148,8 +148,24 @@ with sync_playwright() as p:
     check("a second copy of the script does not undo a click", seen("#r1"))
     check("no errors", not errors or print(errors))
 
-    for w in (320, 375, 768, 1280):
+    g.goto(URL)
+    g.reload()
+    g.evaluate("document.querySelector('[data-ak-open=ask-1]').insertAdjacentHTML('afterend', '<button type=button class=\"button button-primary\" data-ak-open=ask-1 id=blue>Go</button>')")
+    ground = lambda: g.evaluate("(() => { const b = document.querySelector('#blue'); b.style.transition = 'none'; return getComputedStyle(b).backgroundColor; })()")  # noqa: E731
+    first = ground()
+    g.evaluate("document.querySelector('#blue').click()")
+    check("the blue button that opened a question is white while it is open", first == "rgb(37, 99, 235)" and ground() == "rgb(255, 255, 255)")
+
+    for w in (320, 375, 768, 1000, 1280):
         g.set_viewport_size({"width": w, "height": 900})
+        g.goto(URL + "#setup")
+        g.reload()
+        more = "['One more part', 'And another one', 'The last of them'].forEach((t, i) => document.querySelector('.ak-sections').insertAdjacentHTML('beforeend', `<button type=button class=ak-seg-item data-ak-to-part=x${i}>${t}</button>`))"
+        g.evaluate(more)
+        out = g.evaluate("(() => { const s = document.querySelector('.ak-sections').getBoundingClientRect(); return [...document.querySelectorAll('.ak-sections .ak-seg-item')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > s.right + 1 || r.bottom > s.bottom + 1; }).length; })()")
+        check(f"every part of the settings shows in {w} px", out == 0)
+        low = g.evaluate("(() => { const high = innerWidth > 782 ? 36 : 44; return [...document.querySelectorAll('.ak-section:not(.is-closed) .form-table td > label')].filter((e) => e.offsetHeight < high).length; })()")
+        check(f"words beside a tick box are high enough in {w} px", low == 0)
         for tab in ("overview", "results", "setup"):
             g.goto(URL + "#" + tab)
             g.reload()

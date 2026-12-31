@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/). A change that asks a plugin to change its HTML raises the first number, or the middle one while it is 0.
 
+## [0.4.2] - 2026-12-31
+
+### Fixed
+- The parts of a settings form (`ak-sections`) wrap when they stand in a row, so all of them show on a phone. Before, the row scrolled sideways without a sign, and the open part could be out of sight.
+- A blue button that opened a question turns white while the question is open, so one blue button is left: the answer.
+- The words beside a tick box, a radio button or a switch in a settings table are 36 px high with a mouse and 44 px on a phone, as the rules ask. Before, 35 and 37 px.
+
 ## [0.4.1] - 2026-12-31
 
 ### Fixed
