@@ -13,7 +13,7 @@ We made it for our own plugins. You are welcome to use it in yours, free or paid
 
 ## Use it in your plugin
 
-1. Clone this repo and check out a version: `git checkout v0.4.2`.
+1. Clone this repo and check out a version: `git checkout v0.4.3`.
 2. Copy `kit/kit.css` and `kit/kit.js` into your plugin, for example into `assets/kit/`. Or let the tool do it, which also adds a small test that notices when the copy was edited:
 
    ```

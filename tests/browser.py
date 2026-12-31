@@ -135,6 +135,23 @@ with sync_playwright() as p:
     other.value.close()
     check("the switch is one only with its class", g.evaluate("[...document.querySelectorAll('input[type=checkbox]')].map(e=>getComputedStyle(e).appearance)") == ["auto", "auto", "auto", "none", "auto"])
 
+    # The ring lies on the border of a white part, so there is one line. A blue button keeps a gap.
+    ring = """(sel) => { const n = document.querySelector(sel); n.focus({ focusVisible: true }); const s = getComputedStyle(n); return [s.outlineStyle, s.outlineWidth, s.outlineOffset]; }"""
+    g.goto(URL)
+    g.evaluate("""document.querySelector('.ak-top').insertAdjacentHTML('afterend', '<p id="rings"><button type="button" class="button">White</button> <button type="button" class="button button-primary">Blue</button> <input type="text"> <select><option>One</option></select> <input type="checkbox" checked></p><div class="ak-choices" id="cards"><label class="ak-choice"><input type="radio" name="ring"><span><b>One</b></span></label><label class="ak-choice"><input type="radio" name="ring" checked><span><b>Two</b></span></label></div>')""")
+    one = ["solid", "2px", "-1px"]
+    check("one line around a white button, a field and a list", all(g.evaluate(ring, "#rings " + n) == one for n in (".button:not(.button-primary)", "[type=text]", "select")))
+    check("a gap around a blue button", g.evaluate(ring, "#rings .button-primary") == ["solid", "2px", "2px"])
+    check("a soft ring that touches a tick box", g.evaluate(ring, "#rings [type=checkbox]") == ["solid", "3px", "0px"])
+    g.evaluate(ring, "#cards input:checked")
+    card = g.evaluate("(() => { const s = getComputedStyle(document.activeElement.closest('.ak-choice')); return [s.outlineStyle, s.outlineOffset, getComputedStyle(document.activeElement).outlineColor]; })()")
+    check("one ring for a choice, around the card", card == ["solid", "0px", "rgba(0, 0, 0, 0)"])
+    if len(sys.argv) > 1:
+        for n, sel in (("white", "#rings .button:not(.button-primary)"), ("blue", "#rings .button-primary"), ("field", "#rings [type=text]"), ("tick", "#rings [type=checkbox]"), ("choice", "#cards input:checked"), ("choice-off", "#cards input:not(:checked)")):
+            g.evaluate(ring, sel)
+            box = g.locator("#rings").bounding_box()
+            g.screenshot(path=f"{sys.argv[1]}/ring-{n}.png", clip={"x": box["x"] - 8, "y": box["y"] - 8, "width": 760, "height": 130})
+
     # Two screens on one page, and a second copy of the script.
     g.goto(URL)
     g.evaluate("""() => { const w = document.querySelector('.wrap.ak'); const n = w.cloneNode(true); n.dataset.akName = 'other';

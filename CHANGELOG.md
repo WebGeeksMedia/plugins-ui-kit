@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/). A change that asks a plugin to change its HTML raises the first number, or the middle one while it is 0.
 
+## [0.4.3] - 2026-12-31
+
+### Fixed
+- The ring of a white button, a field or a choice lies on its border, so one line shows where two stood side by side. A blue button keeps the gap, or its ring could not be seen. Tick boxes, radio buttons and switches have a soft ring that touches them, and only with the keyboard.
+
 ## [0.4.2] - 2026-12-31
 
 ### Fixed
