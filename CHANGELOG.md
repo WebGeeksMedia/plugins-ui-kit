@@ -2,6 +2,19 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/). A change that asks a plugin to change its HTML raises the first number, or the middle one while it is 0.
 
+## [0.5.0] - 2027-01-01
+
+A plugin that has 0.4 needs no other HTML: the question before leaving works with the Save bar it has.
+
+### Added
+- The browser asks before the page goes while a form with a Save bar has something that is not saved.
+- `data-ak-copy` in an `ak-copy`: a button that copies an address or code and says so beside it, also for a screen reader and on a site without https.
+- `ak-code`: code to read and to copy.
+- Help texts (`description`) in a settings table are read out with their control by a screen reader. What a plugin has tied itself stays.
+
+### Changed
+- The Save bar says "not saved" only while a value is another one than at the start. Before, a change that was taken back still counted.
+
 ## [0.4.3] - 2026-12-31
 
 ### Fixed

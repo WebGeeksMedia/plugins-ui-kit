@@ -19,6 +19,8 @@ Surface: **Operate** (a person runs a plugin, a few minutes a day). Familiar pat
 | Corners | 16 cards, 12 panels in a card, 10 controls, 8 inside a control and pictures, full for pills. Nothing else |
 | Height | Flat page, card, floating (only the Save bar). A card holds panels, never another card |
 | Questions | In the page, below the button that asks, with the answer that changes nothing first for the keyboard. Never the browser's own dialog |
+| Leaving | The browser asks only while something in a form is not saved. That one question is its own, because a page cannot hold the browser back in another way |
+| Help | A text below a control (`description`) is read out with it. In a settings table the script ties the two; elsewhere the HTML needs `aria-describedby` |
 | Buttons | One blue button for each task. The rest have a line around them. While a form is sent its button shows that and takes no second press |
 | Fields | A line of 3:1 against the card, 16 px letters on a phone |
 | Targets | 36 px with a mouse, 44 px on a phone |

@@ -13,7 +13,7 @@ We made it for our own plugins. You are welcome to use it in yours, free or paid
 
 ## Use it in your plugin
 
-1. Clone this repo and check out a version: `git checkout v0.4.3`.
+1. Clone this repo and check out a version: `git checkout v0.5.0`.
 2. Copy `kit/kit.css` and `kit/kit.js` into your plugin, for example into `assets/kit/`. Or let the tool do it, which also adds a small test that notices when the copy was edited:
 
    ```
@@ -66,6 +66,8 @@ A plugin may stay on an older version as long as it likes. Its own test (`php te
 | `ak-row` > `ak-main` with a `button.ak-caret`, then `ak-detail` | A row that opens |
 | `<a href="#row-id" data-ak-to-row>` | Opens the row with that `id` and puts the keyboard there |
 | `data-ak-saved` and `data-ak-changed` in an `ak-savebar` | What the bar says before and after something was changed |
+| An `ak-savebar` with `data-ak-changed` in a form | The browser also asks before the page goes while something is not saved. A change that is taken back counts as none |
+| `<button data-ak-copy="id">` in an `ak-copy`, beside a `role="status"` with `data-ak-copied` and `data-ak-not-copied` | Copies the text or the value of what has that `id` and says so. When the browser refuses, it selects the text |
 | `<button data-ak-open="id">` with an `ak-ask` or `ak-extra` of that `id`, and `data-ak-close` inside it | A question in the page, or fields that open. The keyboard goes there and comes back |
 | `data-ak-list` around `data-ak-only="word"` buttons and rows with `data-ak-is="word other"` | A filter. The word `all` shows every row |
 | `ak-tick` in a row, `ak-all`, and `data-ak-count="%d selected"` in an `ak-chosen` | Many rows at once, inside a `data-ak-list` |
