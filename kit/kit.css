@@ -1,5 +1,5 @@
 /*
- * Plugins UI Kit 0.5.0: the look of our plugin screens in wp-admin.
+ * Plugins UI Kit 0.6.0: the look of our plugin screens in wp-admin.
  *
  * This is a copy. Change it in the kit and copy it again, never here: a check
  * in every plugin refuses an edited copy.
@@ -8,6 +8,9 @@
  * have an icon or a word too. Everything is nested under .wrap.ak, so the rest
  * of wp-admin stays as it is. A plugin adds its own few rules in its own file,
  * loaded after this.
+ *
+ * Start and end in place of left and right, so a right-to-left language gets
+ * the same screen mirrored from this one file.
  */
 .wrap.ak {
 	/* Values. The parts below use only these. */
@@ -34,7 +37,7 @@
 	--l-pinterest: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 20 20"%3E%3Cpath d="M12.289,2C6.617,2,3.606,5.648,3.606,9.622c0,1.846,1.025,4.146,2.666,4.878c0.25,0.111,0.381,0.063,0.439-0.169 c0.044-0.175,0.267-1.029,0.365-1.428c0.032-0.128,0.017-0.237-0.091-0.362C6.445,11.911,6.01,10.75,6.01,9.668 c0-2.777,2.194-5.464,5.933-5.464c3.23,0,5.49,2.108,5.49,5.122c0,3.407-1.794,5.768-4.13,5.768c-1.291,0-2.257-1.021-1.948-2.277 c0.372-1.495,1.089-3.112,1.089-4.191c0-0.967-0.542-1.775-1.663-1.775c-1.319,0-2.379,1.309-2.379,3.059 c0,1.115,0.394,1.869,0.394,1.869s-1.302,5.279-1.54,6.261c-0.405,1.666,0.053,4.368,0.094,4.604 c0.021,0.126,0.167,0.169,0.25,0.063c0.129-0.165,1.699-2.419,2.142-4.051c0.158-0.59,0.817-2.995,0.817-2.995 c0.43,0.784,1.681,1.446,3.013,1.446c3.963,0,6.822-3.494,6.822-7.833C20.394,5.112,16.849,2,12.289,2"/%3E%3C/svg%3E');
 	--l-telegram: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="20 30 80 78"%3E%3Cpath d="M28.9700376,63.3244248 C47.6273373,55.1957357 60.0684594,49.8368063 66.2934036,47.2476366 C84.0668845,39.855031 87.7600616,38.5708563 90.1672227,38.528 C90.6966555,38.5191258 91.8804274,38.6503351 92.6472251,39.2725385 C93.294694,39.7979149 93.4728387,40.5076237 93.5580865,41.0057381 C93.6433345,41.5038525 93.7494885,42.63857 93.6651041,43.5252052 C92.7019529,53.6451182 88.5344133,78.2034783 86.4142057,89.5379542 C85.5170662,94.3339958 83.750571,95.9420841 82.0403991,96.0994568 C78.3237996,96.4414641 75.5015827,93.6432685 71.9018743,91.2836143 C66.2690414,87.5912212 63.0868492,85.2926952 57.6192095,81.6896017 C51.3004058,77.5256038 55.3966232,75.2369981 58.9976911,71.4967761 C59.9401076,70.5179421 76.3155302,55.6232293 76.6324771,54.2720454 C76.6721165,54.1030573 76.7089039,53.4731496 76.3346867,53.1405352 C75.9604695,52.8079208 75.4081573,52.921662 75.0095933,53.0121213 C74.444641,53.1403447 65.4461175,59.0880351 48.0140228,70.8551922 C45.4598218,72.6091037 43.1463059,73.4636682 41.0734751,73.4188859 C38.7883453,73.3695169 34.3926725,72.1268388 31.1249416,71.0646282 C27.1169366,69.7617838 23.931454,69.0729605 24.208838,66.8603276 C24.3533167,65.7078514 25.9403832,64.5292172 28.9700376,63.3244248 Z"/%3E%3C/svg%3E');
 
-	margin: 0 0 0 -20px; padding: 28px 32px 72px; min-height: calc(100vh - 32px); box-sizing: border-box;
+	margin: 0; margin-inline-start: -20px; padding: 28px 32px 72px; min-height: calc(100vh - 32px); box-sizing: border-box;
 	font: 14px/1.5 Geist, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 	color: var(--ink); background: var(--page); accent-color: var(--accent); caret-color: var(--accent);
 
@@ -57,8 +60,8 @@
 	.notice-error { background: var(--bad-soft); }
 	.notice-warning { background: var(--warn-soft); }
 	.notice p { color: inherit; }
-	.notice.is-dismissible { padding-right: 48px; }
-	.notice-dismiss { display: flex; align-items: center; justify-content: center; top: 4px; right: 4px; width: 36px; height: 36px; margin: 0; padding: 0; }
+	.notice.is-dismissible { padding-inline-end: 48px; }
+	.notice-dismiss { display: flex; align-items: center; justify-content: center; top: 4px; inset-inline-end: 4px; width: 36px; height: 36px; margin: 0; padding: 0; }
 
 	/* Buttons and fields. */
 	.button {
@@ -84,18 +87,18 @@
 	input:is([type="text"], [type="number"], [type="password"], [type="email"], [type="search"], [type="url"], [type="time"], [type="date"]), select, textarea {
 		min-height: 38px; max-width: 100%; margin: 0; padding: 0 12px; border: 1px solid var(--line-field); border-radius: var(--r-control); background-color: #fff; box-shadow: none; color: var(--ink); font-size: 14px;
 	}
-	select { padding-right: 30px; }
+	select { padding-inline-end: 30px; }
 	textarea { width: 100%; padding: 10px 12px; line-height: 1.5; }
 	:is(input, select, textarea):focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -1px; box-shadow: none; }
 	input:is([type="checkbox"], [type="radio"]):focus { outline: 2px solid transparent; }
-	input:is([type="checkbox"], [type="radio"]):focus-visible { outline: 3px solid #6b93f5; outline-offset: 0; }
+	input:is([type="checkbox"], [type="radio"]):focus-visible { outline: 3px solid #4b78ee; outline-offset: 0; }
 
 	/* Header: name, state, what you can do now, and the tabs under it. */
 	.ak-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 24px; }
 	.ak-top h1 { margin: 0; padding: 0; color: var(--ink); font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
 	.ak-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 	.ak-actions form { margin: 0; }
-	.ak-top .ak-actions { margin-left: auto; }
+	.ak-top .ak-actions { margin-inline-start: auto; }
 	.ak-state { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #fff; box-shadow: var(--lift-2); color: var(--ink-2); font-size: 13px; font-weight: 600; }
 	.ak-state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 	.ak-state.is-live::before { background: #12a150; }
@@ -118,7 +121,7 @@
 	.ak-n.is-bad { background: var(--bad); color: #fff; }
 	.ak-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 16px; }
 	.ak-toolbar h2 { margin: 0; }
-	.ak-push { margin-left: auto; }
+	.ak-push { margin-inline-start: auto; }
 	.ak-back { display: inline-flex; align-items: center; min-height: 36px; margin: 0 0 4px; }
 
 	/* Cards. */
@@ -179,7 +182,7 @@
 	.ak-kv > div:first-child { padding-top: 0; border-top: 0; }
 	.ak-kv > div:last-child { padding-bottom: 0; }
 	.ak-kv dt { color: var(--ink-3); overflow-wrap: break-word; }
-	.ak-kv dd { min-width: 0; margin: 0; color: var(--ink); text-align: right; overflow-wrap: anywhere; }
+	.ak-kv dd { min-width: 0; margin: 0; color: var(--ink); text-align: end; overflow-wrap: anywhere; }
 	.ak-warn { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 16px; padding: 12px 16px; border-radius: var(--r-panel); background: var(--warn-soft); color: var(--warn); }
 	.ak-warn::before { content: ""; flex: none; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--i-alert) center / contain no-repeat; mask: var(--i-alert) center / contain no-repeat; }
 	.ak-warn a { color: inherit; text-decoration: underline; }
@@ -201,13 +204,13 @@
 	.ak-chip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-height: 24px; color: var(--ink-2); font-size: 13px; font-weight: 500; text-decoration: none; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 	.ak-chip b { font-weight: 600; }
 	a.ak-chip:hover { color: var(--ink); text-decoration: underline; }
-	.ak-chip:is(.is-bad, .is-wait, .is-info) { padding: 2px 9px 2px 5px; border-radius: 12px; }
+	.ak-chip:is(.is-bad, .is-wait, .is-info) { padding: 2px 5px; padding-inline-end: 9px; border-radius: 12px; }
 	.ak-chip.is-bad { background: var(--bad-soft); color: var(--bad); }
 	.ak-chip.is-wait { background: var(--warn-soft); color: var(--warn); }
 	.ak-chip.is-info { background: var(--accent-soft); color: var(--accent-dark); }
 
 	/* A state in words, with its icon. */
-	.ak-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px 2px 7px; border-radius: 999px; background: var(--hover); color: var(--ink-2); font-size: 12px; font-weight: 600; line-height: 18px; white-space: nowrap; }
+	.ak-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; padding-inline-end: 9px; border-radius: 999px; background: var(--hover); color: var(--ink-2); font-size: 12px; font-weight: 600; line-height: 18px; white-space: nowrap; }
 	.ak-pill:is(.is-ok, .is-bad, .is-wait, .is-info)::before { content: ""; flex: none; width: 13px; height: 13px; background: currentColor; -webkit-mask: var(--i-clock) center / contain no-repeat; mask: var(--i-clock) center / contain no-repeat; }
 	.ak-pill.is-ok { background: var(--good-soft); color: var(--good); }
 	.ak-pill.is-ok::before { -webkit-mask-image: var(--i-check); mask-image: var(--i-check); }
@@ -223,10 +226,10 @@
 	.ak-thumb { grid-column: 1; width: 44px; height: 55px; border-radius: var(--r-small); background: var(--hover); object-fit: cover; box-shadow: 0 0 0 1px rgba(16, 24, 40, .08); }
 	.ak-main > :is(.ak-mark, .ak-tick) { grid-column: 1; }
 	.ak-body { grid-column: 2; min-width: 0; }
-	.ak-body h4 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.35; }
+	.ak-body :is(h3, h4) { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.35; }
 	.ak-meta { margin: 2px 0 0; color: var(--ink-3); font-size: 13px; }
 	.ak-body .ak-chips { margin-top: 6px; }
-	.ak-when { grid-column: 3; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; color: var(--ink-3); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+	.ak-when { grid-column: 3; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; color: var(--ink-3); font-size: 13px; text-align: end; font-variant-numeric: tabular-nums; }
 	.ak-caret { grid-column: 4; width: 36px; height: 36px; padding: 0; border: 0; border-radius: var(--r-small); background: none; color: var(--ink-3); cursor: pointer; }
 	.ak-caret::before { content: ""; display: block; width: 18px; height: 18px; margin: 9px; background: currentColor; -webkit-mask: var(--i-chevron) center / contain no-repeat; mask: var(--i-chevron) center / contain no-repeat; transition: transform .15s; }
 	.ak-caret .dashicons { display: none; }
@@ -260,8 +263,8 @@
 	.ak-copy { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
 	.ak-copy [data-ak-copied] { color: var(--warn); font-size: 13px; }
 	.ak-copy [data-ak-copied].is-done { color: var(--good); font-weight: 600; }
-	/* Code to read and to copy. It scrolls in itself, so it has tabindex="0", role="region" and a name. */
-	.ak-code { max-height: 420px; margin: 12px 0; padding: 12px 16px; overflow: auto; border-radius: var(--r-panel); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink-2); font: 13px/20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+	/* Code to read and to copy. It scrolls in itself, so it has tabindex="0", role="region" and a name. Code runs left to right in every language. */
+	.ak-code { max-height: 420px; margin: 12px 0; padding: 12px 16px; overflow: auto; border-radius: var(--r-panel); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink-2); font: 13px/20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; direction: ltr; text-align: left; }
 	/* Help below a control, also outside a settings table. */
 	:is(.ak-seg, .button, select, input, textarea) + p.description, :is(.ak-line, .ak-choices, .ak-wide) + .description { display: block; margin: 10px 0 0; }
 	.ak-short { width: 88px; }
@@ -273,7 +276,7 @@
 	.ak-fold > summary { min-height: 44px; padding: 12px 0; color: var(--ink); font-weight: 500; cursor: pointer; }
 	.ak-fold > :not(summary) { max-width: 72ch; }
 	.ak-fold > p { margin: 0 0 16px; }
-	:is(.ak-fold, .ak-help) > ol { margin: 0 0 16px; padding-left: 20px; }
+	:is(.ak-fold, .ak-help) > ol { margin: 0 0 16px; padding-inline-start: 20px; }
 	:is(.ak-fold, .ak-help) > ol > li { max-width: 72ch; margin: 0 0 8px; color: var(--ink-2); }
 	.ak-help { padding-bottom: 20px; }
 	.ak-help > h3 { margin: 24px 0 8px; color: var(--ink); font-size: 15px; font-weight: 600; }
@@ -282,14 +285,14 @@
 	/* Tables with numbers and thin bars. The first row is the best one, and has the color. */
 	.ak-scroll { overflow-x: auto; }
 	.ak-table { width: 100%; border-collapse: collapse; }
-	.ak-table th { padding: 0 12px 8px 0; color: var(--ink-3); font-size: 13px; font-weight: 500; text-align: left; }
-	.ak-table :is(td, tbody th) { padding: 12px 12px 12px 0; border-top: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
-	.ak-table :is(td, th):last-child { padding-right: 0; }
+	.ak-table th { padding: 0 0 8px; padding-inline-end: 12px; color: var(--ink-3); font-size: 13px; font-weight: 500; text-align: start; }
+	.ak-table :is(td, tbody th) { padding: 12px 0; padding-inline-end: 12px; border-top: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
+	.ak-table :is(td, th):last-child { padding-inline-end: 0; }
 	.ak-table td > b { display: block; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
-	.ak-table .ak-num { padding-left: 12px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+	.ak-table .ak-num { padding-inline-start: 12px; text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
 	.ak-table .is-on { color: var(--ink); font-weight: 600; }
 	.ak-table .ak-rank { width: 32px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-	.ak-table .ak-chips { display: inline-flex; margin-left: 14px; vertical-align: middle; }
+	.ak-table .ak-chips { display: inline-flex; margin-inline-start: 14px; vertical-align: middle; }
 	.ak-table .ak-chips + *, .ak-table .ak-muted { vertical-align: middle; }
 	.ak-table .ak-item { grid-template-columns: 36px minmax(0, 1fr); }
 	.ak-table .ak-item .ak-thumb { width: 36px; height: 45px; }
@@ -299,10 +302,10 @@
 	.ak-table tbody tr:first-child .ak-meter i { background: var(--accent); }
 	.ak-table-even :is(td, tbody th) { vertical-align: middle; }
 	.ak-table-even tbody th { color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; }
-	.ak-table-even .ak-net { width: 20px; height: 20px; margin-right: 10px; }
+	.ak-table-even .ak-net { width: 20px; height: 20px; margin-inline-end: 10px; }
 	.ak-table-even .ak-num { min-width: 74px; }
 	.ak-per { display: grid; grid-template-columns: 48px minmax(90px, 1fr); align-items: center; gap: 12px; }
-	.ak-per b { color: var(--ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+	.ak-per b { color: var(--ink); font-weight: 600; text-align: end; font-variant-numeric: tabular-nums; }
 	.ak-meter { height: 4px; max-width: 560px; margin: 8px 0; border-radius: 2px; background: var(--track); }
 	.ak-per .ak-meter { margin: 0; }
 	.ak-meter i { display: block; height: 100%; border-radius: 2px; background: var(--bar); }
@@ -311,7 +314,7 @@
 
 	/* The tables WordPress itself draws. */
 	table.widefat { border: 0; background: none; box-shadow: none; }
-	table.widefat :is(th, td) { padding: 12px 16px 12px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink-2); font-size: 14px; vertical-align: top; }
+	table.widefat :is(th, td) { padding: 12px 0; padding-inline-end: 16px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink-2); font-size: 14px; vertical-align: top; }
 	table.widefat thead th { padding-top: 4px; border-top: 0; color: var(--ink-3); font-size: 13px; font-weight: 500; white-space: nowrap; }
 	table.widefat tbody th { color: var(--ink); font-weight: 600; }
 	table.widefat tr { background: none; }
@@ -320,7 +323,7 @@
 	.ak-form { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: start; }
 	.ak-form > :not(.ak-sections) { grid-column: 2; min-width: 0; }
 	.ak-sections { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 48px; }
-	.ak-sections .ak-seg-item { min-height: 40px; padding: 0 12px; border-radius: var(--r-control); font-size: 14px; text-align: left; white-space: normal; }
+	.ak-sections .ak-seg-item { min-height: 40px; padding: 0 12px; border-radius: var(--r-control); font-size: 14px; text-align: start; white-space: normal; }
 	.ak-sections .ak-seg-item:hover { background: rgba(16, 24, 40, .05); }
 	.ak-sections .ak-seg-item[aria-pressed="true"] { background: #fff; }
 	.ak-section { margin: 0 0 16px; padding: 4px 24px; }
@@ -328,7 +331,7 @@
 	.form-table { margin: 0; }
 	.form-table tr { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 8px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 	.form-table tr:last-child { border-bottom: 0; }
-	.form-table th { width: auto; padding: 8px 0 0; text-align: left; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.5; }
+	.form-table th { width: auto; padding: 8px 0 0; text-align: start; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.5; }
 	.form-table td { margin: 0; padding: 0; }
 	.form-table td > br { display: none; }
 	.form-table .description { max-width: 68ch; margin: 10px 0 0; }
@@ -339,9 +342,9 @@
 	.form-table input[type="checkbox"]:not(.ak-switch), .form-table input[type="radio"] { flex: none; margin: 2px 0 0; border-color: var(--line-field); box-shadow: none; }
 	input[type="checkbox"].ak-switch {
 		appearance: none; position: relative; flex: none; width: 40px; min-width: 40px; height: 24px; margin: -1px 0 0; border: 0; border-radius: 999px; background: var(--line-field); box-shadow: none; cursor: pointer; transition: background-color .15s;
-		&::before { content: ""; position: absolute; top: 3px; left: 3px; float: none; width: 18px; height: 18px; margin: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, .25); transition: left .15s; }
+		&::before { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; float: none; width: 18px; height: 18px; margin: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, .25); transition: inset-inline-start .15s; }
 		&:checked { background: var(--accent); }
-		&:checked::before { left: 19px; }
+		&:checked::before { inset-inline-start: 19px; }
 	}
 	.ak-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 	.ak-choices.is-many { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
@@ -371,22 +374,22 @@
 		.ak-sections .ak-seg-item { min-height: 36px; border-radius: 7px; white-space: nowrap; }
 	}
 	@media (max-width: 782px) {
-		margin-left: -10px; padding: 20px 16px 64px;
+		margin-inline-start: -10px; padding: 20px 16px 64px;
 		.button, .ak-seg-item, .ak-sections .ak-seg-item, select, input:is([type="text"], [type="number"], [type="password"], [type="email"], [type="search"], [type="url"], [type="time"], [type="date"]) { min-height: 44px; }
 		input:is([type="text"], [type="number"], [type="password"], [type="email"], [type="search"], [type="url"], [type="time"], [type="date"]), select, textarea { font-size: 16px; }
 		.ak-seg.is-filter { flex-wrap: wrap; }
 		.form-table td > label { min-height: 44px; padding: 11px 0; }
-		.ak-tick { width: 44px; height: 44px; margin: -4px -8px -4px -10px; }
+		.ak-tick { width: 44px; height: 44px; margin: -4px -8px; margin-inline-start: -10px; }
 		.notice-dismiss { width: 44px; height: 44px; }
 		.ak-all { min-height: 44px; }
 		.ak-tabs { gap: 24px; margin-top: 0; }
-		.ak-box, .ak-need { padding-left: 16px; padding-right: 16px; }
+		.ak-box, .ak-need { padding-inline: 16px; }
 		.ak-section { padding: 4px 16px; }
 		.ak-cell { padding: 14px 16px 16px; }
-		.ak-push { margin-left: 0; }
+		.ak-push { margin-inline-start: 0; }
 		.ak-main { grid-template-columns: auto minmax(0, 1fr) 44px; }
 		.ak-thumb { align-self: start; }
-		.ak-when { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; text-align: left; }
+		.ak-when { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; text-align: start; }
 		.ak-caret { grid-area: 1 / 3; width: 44px; height: 44px; }
 		.ak-caret::before { margin: 13px; }
 		.ak-detail { grid-template-columns: minmax(0, 1fr); padding: 16px; }
@@ -400,16 +403,16 @@
 		.ak-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 		.ak-stack, .ak-stack :is(tbody, tr) { display: block; }
 		.ak-stack tbody tr { padding: 12px 0; border-top: 1px solid var(--line); }
-		.ak-stack tbody :is(th, td) { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px; padding: 3px 0; border: 0; text-align: left; }
+		.ak-stack tbody :is(th, td) { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px; padding: 3px 0; border: 0; text-align: start; }
 		.ak-stack tbody th { display: block; padding-bottom: 6px; font-size: 15px; }
 		.ak-stack tbody td::before { color: var(--ink-3); font-size: 13px; font-weight: 400; }
 		.ak-stack tbody td[data-label]::before { content: attr(data-label); }
 		.ak-stack tbody td:not([data-label]) { display: block; }
 		.ak-stack tbody td:empty { display: none; }
 		.ak-stack tbody td > .ak-pill { justify-self: start; }
-		.ak-stack .ak-num { min-width: 0; padding-left: 0; text-align: left; white-space: normal; }
+		.ak-stack .ak-num { min-width: 0; padding-inline-start: 0; text-align: start; white-space: normal; }
 		.ak-stack .ak-per { grid-template-columns: 44px minmax(0, 1fr); }
-		.ak-stack .ak-per b { text-align: left; }
+		.ak-stack .ak-per b { text-align: start; }
 
 		.form-table tr { grid-template-columns: minmax(0, 1fr); padding: 16px 0; }
 		.form-table th { padding-top: 0; }
@@ -433,6 +436,33 @@
 	@media (prefers-reduced-motion: reduce) {
 		.ak-caret::before, input[type="checkbox"].ak-switch::before { transition: none; }
 		.button[aria-busy="true"]::before { animation-duration: 3s; }
+	}
+
+	/*
+	 * Windows contrast themes paint every background in one color and take the
+	 * shadows away. What shows only by one of these gets a line or a color of
+	 * the theme here: switches, icons, what is open or chosen, bars and edges.
+	 */
+	@media (forced-colors: active) {
+		:is(.ak-box, .ak-section, .ak-need, .ak-now, .ak-savebar, .ak-ask, .ak-code, .ak-choice, .ak-state, .ak-seg) { border: 1px solid CanvasText; }
+		.notice:is(.notice-success, .notice-error, .notice-warning, .notice-info, .updated, .error) { border: 1px solid CanvasText; }
+		:is(.ak-mark, .ak-warn, .ak-state, .ak-savebar [data-ak-changed])::before, .ak-pill:is(.is-ok, .is-bad, .is-wait, .is-info)::before, .ak-net, .ak-now { background: CanvasText; }
+		.ak-caret::before { background: ButtonText; }
+		.ak-tabs a[aria-current] { border-bottom: 3px solid; }
+		.ak-seg-item:is([aria-pressed="true"], [aria-current]) { border: 2px solid; }
+		.ak-choice:has(input:checked) { border-width: 3px; }
+		.ak-meter { outline: 1px solid CanvasText; }
+		.ak-meter i, .ak-cell .ak-meter i, .ak-table tbody tr:first-child .ak-meter i { background: CanvasText; }
+		.ak-days > .is-some { border: 1px solid CanvasText; }
+		.ak-days > .is-full { border: 3px solid CanvasText; }
+		.ak-days > .is-bad { border: 2px dashed CanvasText; }
+		.button[aria-busy="true"]::before { border-right-color: ButtonFace; }
+		input[type="checkbox"].ak-switch {
+			border: 1px solid ButtonText; background: ButtonFace;
+			&::before { top: 2px; inset-inline-start: 2px; background: ButtonText; }
+			&:checked { border-color: Highlight; background: Highlight; }
+			&:checked::before { inset-inline-start: 18px; background: HighlightText; }
+		}
 	}
 }
 @keyframes ak-turn { to { transform: rotate(1turn); } }

@@ -23,7 +23,10 @@ Surface: **Operate** (a person runs a plugin, a few minutes a day). Familiar pat
 | Help | A text below a control (`description`) is read out with it. In a settings table the script ties the two; elsewhere the HTML needs `aria-describedby` |
 | Buttons | One blue button for each task. The rest have a line around them. While a form is sent its button shows that and takes no second press |
 | Fields | A line of 3:1 against the card, 16 px letters on a phone |
+| Focus | The ring is 3:1 or more against the card and the page |
 | Targets | 36 px with a mouse, 44 px on a phone |
+| Direction | `start` and `end`, never `left` and `right`, so one file serves both directions. Code runs left to right everywhere |
+| Contrast themes | They take backgrounds and shadows away. What shows only by one of these has a rule in the `forced-colors` block |
 | Motion | None on load. Color changes take 0.12 s |
 | Icons | One set, drawn as masks in the CSS, 2 px round lines. Network logos are the ones WordPress ships in its Social Icons block |
 | Words | Sentence case, no full stop on labels and buttons, a button is a verb, dates as "29 Dec" and never as 2026-12-29 |

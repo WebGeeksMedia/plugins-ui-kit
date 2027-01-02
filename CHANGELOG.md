@@ -2,6 +2,24 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/). A change that asks a plugin to change its HTML raises the first number, or the middle one while it is 0.
 
+## [0.6.0] - 2027-01-02
+
+A plugin that has 0.5 needs no other HTML. In a left-to-right admin only the ring around a tick box changes its color.
+
+### Added
+- Right-to-left languages get the same screen mirrored. Code stays left to right.
+- Windows contrast themes: switches, the arrow of a row, icons, logos, bars, the open tab and the chosen part or card can be seen.
+- `data-ak-stays` for a form that is answered with a file, so it can be sent more than once.
+- The event `ak:saved` for a plugin that saves without a new page. What the form holds then is the new start for "not saved".
+- `data-ak-version` on `<html>` says which copy of the script runs. The browser's console says so when a newer copy could not run because an older one was first.
+- The title of a row may be an `h3` too, which fits below the `h2` of its card. The demo page has it, and `role="status"` on `ak-found`.
+
+### Fixed
+- The ring of a tick box, a radio button and a switch is darker: 3.66:1 or more against the page and the card, where it was 2.68:1.
+- A form that a script keeps on the page is not locked any more, whatever place the script listens in. Before, its button could turn for good.
+- A link or an address that names a row in another tab, or in a closed part of a form, opens that too.
+- Fields that open give the keyboard to the first field a person can use, not to a hidden or disabled one.
+
 ## [0.5.0] - 2027-01-01
 
 A plugin that has 0.4 needs no other HTML: the question before leaving works with the Save bar it has.

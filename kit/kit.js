@@ -1,5 +1,5 @@
 /*
- * Plugins UI Kit 0.5.0: tabs, parts of a form, views, rows that open, a filter,
+ * Plugins UI Kit 0.6.0: tabs, parts of a form, views, rows that open, a filter,
  * many rows at once, questions in the page, a button that copies, and what a
  * form says while it is changed, left and sent.
  *
@@ -13,11 +13,17 @@
 ( function () {
 	'use strict';
 	var html = document.documentElement;
+	var version = '0.6.0';
 	var helps = 0;
-	var early, wanted;
-	if ( html.hasAttribute( 'data-ak' ) ) {
-		return; // A second copy on the page would open and close every row at once.
+	var early, wanted, runs;
+	if ( html.hasAttribute( 'data-ak' ) ) { // A second copy on the page would open and close every row at once.
+		runs = html.getAttribute( 'data-ak-version' ) || '0.5.0 or older';
+		if ( version.localeCompare( runs, 'en', { numeric: true } ) > 0 ) {
+			window.console.warn( 'Plugins UI Kit ' + version + ' does not run here: ' + runs + ', from another plugin, was first.' );
+		}
+		return;
 	}
+	html.setAttribute( 'data-ak-version', version );
 
 	function each( from, sel, fn ) {
 		Array.prototype.forEach.call( from.querySelectorAll( sel ), fn );
@@ -97,15 +103,23 @@
 		row.querySelector( '.ak-caret' ).setAttribute( 'aria-expanded', on ? 'true' : 'false' );
 	}
 
-	/** Opens the row a link names, and puts the keyboard there. */
+	/** Opens the row a link names, with the tab and the part it is in, and puts the keyboard there. */
 	function goToRow( root, hash ) {
 		var row = null;
-		var up;
+		var up, panel, part;
 		each( root, '.ak-row', function ( r ) {
 			row = r.id && '#' + r.id === hash ? r : row;
 		} );
 		if ( ! row ) {
 			return false;
+		}
+		panel = row.closest( '[data-ak-panel]' );
+		part = row.closest( '[data-ak-part]' );
+		if ( panel ) {
+			openPanel( root, panel );
+		}
+		if ( part ) {
+			openPart( root, part.getAttribute( 'data-ak-part' ) );
 		}
 		if ( ! row.classList.contains( 'is-open' ) ) {
 			toggle( row );
@@ -129,7 +143,7 @@
 		button.setAttribute( 'aria-expanded', on ? 'true' : 'false' );
 		if ( on ) {
 			// In a question the answer that changes nothing, else the first field.
-			first = box.querySelector( '[data-ak-close]' ) || box.querySelector( 'input, select, textarea, button, a' );
+			first = box.querySelector( '[data-ak-close]' ) || box.querySelector( ':is(input:not([type="hidden"]), select, textarea, button, a):not(:disabled)' );
 			if ( first ) {
 				first.focus();
 			}
@@ -248,8 +262,22 @@
 
 	/** A form with a Save bar says when something in it is not saved yet, and stops saying it when the change is taken back. */
 	function changed( e ) {
-		var form = e.target.form;
-		var bar = form && form.querySelector( '.ak-savebar' );
+		if ( e.target.form ) {
+			compare( e.target.form );
+		}
+	}
+
+	/** A plugin that saves without a new page sends "ak:saved" to the form. What the form holds then is the new start. */
+	function saved( e ) {
+		var form = e.target.closest( 'form' );
+		if ( form && form.querySelector( '.ak-savebar' ) ) {
+			form.akSaved = values( form );
+			compare( form );
+		}
+	}
+
+	function compare( form ) {
+		var bar = form.querySelector( '.ak-savebar' );
 		var is;
 		if ( bar ) {
 			form.akTouched = true;
@@ -260,15 +288,19 @@
 			each( bar, '[data-ak-changed]', function ( t ) {
 				t.hidden = ! is;
 			} );
-			// Only while there is something to lose: a page with this question cannot be kept for the Back button.
-			window.removeEventListener( 'beforeunload', leave );
-			if ( unsaved() ) {
-				window.addEventListener( 'beforeunload', leave );
-			}
+			guard();
 		}
 	}
 
-	/** Whether a form that is not on its way says that something is not saved. A plugin that saves without a new page sets its own words, and this follows them. */
+	/** Asks before the page goes only while there is something to lose: a page with this question cannot be kept for the Back button. Runs after a change, and when a form that was on its way counts again. */
+	function guard() {
+		window.removeEventListener( 'beforeunload', leave );
+		if ( unsaved() ) {
+			window.addEventListener( 'beforeunload', leave );
+		}
+	}
+
+	/** Whether a form that is not on its way says that something is not saved. This reads the words in the bar, so it also follows a plugin that sets them itself. */
 	function unsaved() {
 		return !! document.querySelector( '.wrap.ak form:not([data-ak-sent]) .ak-savebar [data-ak-changed]:not([hidden])' );
 	}
@@ -292,6 +324,7 @@
 		each( document, '.wrap.ak :is(button, input)[aria-busy]', function ( b ) {
 			b.removeAttribute( 'aria-busy' );
 		} );
+		guard();
 	}
 
 	/** Ties the help in a settings table to its controls, so it is read out with them. Words that come and go have a role of their own and stay out. */
@@ -377,19 +410,32 @@
 		} );
 	}
 
-	/** While a form is on its way its button shows it, and a second press does nothing. */
-	function sent( e ) {
-		var b = e.submitter || e.target.querySelector( 'button:not([type="button"]), input[type="submit"]' );
-		if ( e.defaultPrevented ) {
-			return; // Someone said no in a question before it.
-		}
+	/** A second press while a form is on its way does nothing. */
+	function twice( e ) {
 		if ( e.target.hasAttribute( 'data-ak-sent' ) ) {
 			e.preventDefault();
+		}
+	}
+
+	/** While a form is on its way its button shows it. This runs on the window, after every script that may keep the form here, such as one that saves without a new page. */
+	function sent( e ) {
+		var form = e.target;
+		var b = e.submitter || form.querySelector( 'button:not([type="button"]), input[type="submit"]' );
+		if ( e.defaultPrevented || ! form.closest( '.wrap.ak' ) ) {
 			return;
 		}
-		e.target.setAttribute( 'data-ak-sent', '' );
+		form.setAttribute( 'data-ak-sent', '' );
 		if ( b ) {
 			b.setAttribute( 'aria-busy', 'true' );
+		}
+		if ( form.hasAttribute( 'data-ak-stays' ) || ( b && b.hasAttribute( 'data-ak-stays' ) ) ) { // The answer is a file, so no new page comes.
+			window.setTimeout( function () {
+				form.removeAttribute( 'data-ak-sent' );
+				if ( b ) {
+					b.removeAttribute( 'aria-busy' );
+				}
+				guard(); // Something may have been typed meanwhile.
+			}, 4000 );
 		}
 	}
 
@@ -495,6 +541,7 @@
 		} );
 		root.addEventListener( 'input', changed );
 		root.addEventListener( 'change', changed );
+		root.addEventListener( 'ak:saved', saved, true );
 		root.addEventListener( 'change', ticked );
 		each( root, '[data-ak-list]', count ); // A browser may bring ticks back after a reload.
 		each( root, '[data-ak-open]', function ( b ) {
@@ -502,7 +549,7 @@
 			b.setAttribute( 'aria-controls', b.getAttribute( 'data-ak-open' ) );
 			b.setAttribute( 'aria-expanded', box && box.classList.contains( 'is-open' ) ? 'true' : 'false' );
 		} );
-		root.addEventListener( 'submit', sent );
+		root.addEventListener( 'submit', twice );
 		// A value the browser refuses may stand in a part or in fields that are closed.
 		root.addEventListener( 'invalid', function ( e ) {
 			var p = e.target.closest( '[data-ak-part].is-closed' );
@@ -516,6 +563,7 @@
 
 	function ready() {
 		each( document, '.wrap.ak', start );
+		window.addEventListener( 'submit', sent );
 		html.setAttribute( 'data-ak', 'ready' );
 		if ( early ) {
 			early.parentNode.removeChild( early );

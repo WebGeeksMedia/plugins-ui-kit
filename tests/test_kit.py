@@ -33,6 +33,32 @@ def test_every_rule_stays_inside_the_screens_that_ask_for_it():
     assert depth == 0 and top and all(".wrap.ak" in s or s.startswith("@keyframes ak-") for s in top), top
 
 
+def test_the_script_says_its_version():
+    assert f"var version = '{v.version()}';" in JS
+
+
+def test_no_rule_names_a_side():
+    """start and end, so a right-to-left language gets the screen mirrored. A spinner has no side, and code runs left to right."""
+    rules = re.sub(r"url\('.*?'\)", "", CODE)
+    sides = [line.strip() for line in rules.splitlines() if re.search(r"(?<![-\w])(left|right)\b|-(left|right)\b", line)]
+    assert all("aria-busy" in s or s.startswith(".ak-code ") for s in sides), sides
+    uneven = [m for m in re.findall(r"(?:margin|padding): ([^;{}]+);", rules)
+              if len(p := re.findall(r"calc\([^)]*\)|\S+", m.replace("!important", ""))) == 4 and p[1] != p[3]]
+    assert not uneven, uneven
+
+
+def test_the_ring_of_a_tick_box_can_be_seen():
+    def light(hexa):
+        parts = [int(hexa[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = (c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in parts)
+        return .2126 * r + .7152 * g + .0722 * b
+
+    ring = re.search(r"outline: 3px solid (#[0-9a-f]{6})", CODE).group(1)
+    for ground in ("#ffffff", *(re.search(rf"--{n}: (#[0-9a-f]{{6}})", CODE).group(1) for n in ("panel", "page"))):
+        a, b = sorted((light(ring), light(ground)), reverse=True)
+        assert (a + .05) / (b + .05) >= 3, ground
+
+
 needs_list = pytest.mark.skipif(not v.names_file().is_file(), reason="git config plugins-ui-kit.names is not set")
 
 

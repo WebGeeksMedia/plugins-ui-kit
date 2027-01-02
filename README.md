@@ -13,7 +13,7 @@ We made it for our own plugins. You are welcome to use it in yours, free or paid
 
 ## Use it in your plugin
 
-1. Clone this repo and check out a version: `git checkout v0.5.0`.
+1. Clone this repo and check out a version: `git checkout v0.6.0`.
 2. Copy `kit/kit.css` and `kit/kit.js` into your plugin, for example into `assets/kit/`. Or let the tool do it, which also adds a small test that notices when the copy was edited:
 
    ```
@@ -31,7 +31,8 @@ The kit comes as it is, with no support promised. Bug reports and small fixes ar
 ## How it works
 
 - `kit/kit.css` and `kit/kit.js` are the design. `demo/index.html` shows every part with its HTML; open it through a local web server.
-- A plugin carries a **copy** in `<plugin>/assets/kit/`. Nothing has to be installed on a site first, and an update of one plugin never changes the screen of another.
+- A plugin carries a **copy** in `<plugin>/assets/kit/`. Nothing has to be installed on a site first, and an update of one plugin never changes the screens of another.
+- Where two plugins meet on one screen, such as boxes in the editor (`is-part`), the page has two copies: the script that loads first runs for both, and of two equal rules in the styles the last one wins. So a box there should also work with an older kit. `data-ak-version` on `<html>` says which script runs, and the browser's console says so when a newer one could not.
 - Beside the copy a plugin keeps its own small CSS and script for what only it has.
 
 ## Change the design
@@ -64,9 +65,11 @@ A plugin may stay on an older version as long as it likes. Its own test (`php te
 | `data-ak-part="name"` and `<button data-ak-to-part="name">` | Parts of one form. The open one is remembered |
 | `data-ak-view="name"` and `data-ak-to="name"` on a button or link | Views of the same thing, such as a period |
 | `ak-row` > `ak-main` with a `button.ak-caret`, then `ak-detail` | A row that opens |
-| `<a href="#row-id" data-ak-to-row>` | Opens the row with that `id` and puts the keyboard there |
+| `<a href="#row-id" data-ak-to-row>` | Opens the row with that `id`, also in another tab, and puts the keyboard there |
 | `data-ak-saved` and `data-ak-changed` in an `ak-savebar` | What the bar says before and after something was changed |
 | An `ak-savebar` with `data-ak-changed` in a form | The browser also asks before the page goes while something is not saved. A change that is taken back counts as none |
+| `data-ak-stays` on a form, or on one of its buttons | For a form that is answered with a file, such as an export. No new page comes, so it can be sent again after 4 seconds |
+| The event `ak:saved`, sent to a form by the plugin's script | For a plugin that saves without a new page: `form.dispatchEvent( new CustomEvent( 'ak:saved' ) )` once the answer says it is saved. What the form holds at that moment counts as saved, so nothing should be typed between the save and the answer |
 | `<button data-ak-copy="id">` in an `ak-copy`, beside a `role="status"` with `data-ak-copied` and `data-ak-not-copied` | Copies the text or the value of what has that `id` and says so. When the browser refuses, it selects the text |
 | `<button data-ak-open="id">` with an `ak-ask` or `ak-extra` of that `id`, and `data-ak-close` inside it | A question in the page, or fields that open. The keyboard goes there and comes back |
 | `data-ak-list` around `data-ak-only="word"` buttons and rows with `data-ak-is="word other"` | A filter. The word `all` shows every row |
@@ -78,7 +81,7 @@ A plugin may stay on an older version as long as it likes. Its own test (`php te
 ## Rules
 
 - The shipped files are public on every site that runs the plugin. They should name no person, company or site. The copy tool can check that against your own words: `git config plugins-ui-kit.names <file>`, a YAML file with lists of words. Without a list, copy with `--no-name-check`.
-- Text stays at 12 px or more, colors pass WCAG AA, everything works with a keyboard, at 320 px and without JavaScript.
+- Text stays at 12 px or more, colors pass WCAG AA, everything works with a keyboard, at 320 px, without JavaScript, right to left and with a Windows contrast theme.
 - No PHP in the kit for now: HTML stays in each plugin.
 
 ## Tests

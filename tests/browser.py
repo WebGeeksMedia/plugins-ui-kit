@@ -49,7 +49,7 @@ with sync_playwright() as p:
     c.focus()
     g.keyboard.press("Enter")
     check("a row opens with the keyboard", seen("#r1") and c.get_attribute("aria-expanded") == "true")
-    g.click("h4 >> nth=0")
+    g.click(".ak-row h3 >> nth=0")
     check("and closes with a click on it", not seen("#r1") and c.get_attribute("aria-expanded") == "false")
     g.click("text=See what happened")
     check("a link opens the row it names and the keyboard goes there", seen("#r2") and g.evaluate("document.activeElement.getAttribute('aria-controls')") == "r2" and g.locator("#row-2").bounding_box()["y"] < 900)
@@ -238,6 +238,85 @@ with sync_playwright() as p:
     first = ground()
     g.evaluate("document.querySelector('#blue').click()")
     check("the blue button that opened a question is white while it is open", first == "rgb(37, 99, 235)" and ground() == "rgb(255, 255, 255)")
+
+    # A form that stays on the page, a save without a new one, a row in another tab, and the first field of some.
+    g.goto(URL + "#setup")
+    g.reload()
+    g.evaluate("""() => { window.stop = (e) => e.preventDefault(); document.addEventListener('submit', stop); }""")
+    def busy():
+        return g.evaluate("[document.querySelector('form').hasAttribute('data-ak-sent'), document.querySelector('.ak-savebar .button').getAttribute('aria-busy')]")
+
+    g.click("text=Save settings")
+    check("a form that a script on the document keeps here is not locked", busy() == [False, None])
+    g.click("[data-ak-to-part=limits]")
+    g.fill("#n", "7")
+    g.evaluate("document.querySelector('form').dispatchEvent(new CustomEvent('ak:saved'))")
+    check("after a save without a new page nothing is unsaved", seen("[data-ak-saved]") and not seen("[data-ak-changed]"))
+    g.fill("#n", "5")
+    check("and the value from before it is a change", seen("[data-ak-changed]"))
+    g.fill("#n", "7")
+    check("and the saved one is none", seen("[data-ak-saved]") and not seen("[data-ak-changed]"))
+    g.evaluate("""() => { document.removeEventListener('submit', stop); const f = document.querySelector('form'); f.target = 'file'; f.dataset.akStays = ''; document.body.insertAdjacentHTML('beforeend', '<iframe name=file hidden></iframe>'); }""")
+    g.click("text=Save settings")
+    check("a form that is answered with a file is on its way", busy() == [True, "true"])
+    g.wait_for_timeout(4200)
+    check("and can be sent again", busy() == [False, None])
+    g.click("text=Save settings")
+    g.fill("#n", "8")
+    g.wait_for_timeout(4200)
+    before = len(asked)
+    g.evaluate("location.reload()")
+    g.wait_for_timeout(400)
+    check("what was typed while the file came is asked about", len(asked) == before + 1 and g.locator("#n").input_value() == "8")
+    g.fill("#n", "7")
+    g.evaluate("""() => { document.querySelector('.ak-section:not(.is-closed)').insertAdjacentHTML('beforeend', '<a href="#row-2" data-ak-to-row id=far>x</a><button type=button data-ak-open=few id=more>x</button><div class=ak-extra id=few><input type=hidden><input disabled><input id=real></div>'); }""")
+    g.click("#more")
+    check("fields that open skip what nobody can type in", g.evaluate("document.activeElement.id") == "real")
+    g.click("#far")
+    check("a link opens a row in another tab", seen("#r2") and not seen("#setup") and g.locator(".ak-tabs [aria-current]").inner_text() == "Overview")
+    g.evaluate("""() => { document.querySelector('[data-ak-part=limits]').insertAdjacentHTML('beforeend', '<div class=ak-row id=deep><div class=ak-main><button type=button class=ak-caret></button></div><div class=ak-detail>In</div></div>'); document.querySelector('[data-ak-to-part=general]').click(); location.hash = '#deep'; }""")
+    g.wait_for_timeout(100)
+    check("an address opens one in a closed part", seen("#deep .ak-detail") and seen("#n"))
+
+    # Two versions on a page: the first one runs, and a newer one says that it does not.
+    said = []
+    g.on("console", lambda m: said.append(m.text))
+    again = "() => new Promise((done) => { const s = document.createElement('script'); s.src = '../kit/kit.js?' + Math.random(); s.onload = done; document.head.append(s); })"
+    g.evaluate(again)
+    check("a second copy of the same version says nothing", not said)
+    g.evaluate("document.documentElement.dataset.akVersion = '0.5.9'")
+    g.evaluate(again)
+    check("a newer copy says that an older one runs", len(said) == 1 and "0.5.9" in said[0])
+    g.evaluate("document.documentElement.dataset.akVersion = '0.10.0'")
+    g.evaluate(again)
+    check("an older copy says nothing", len(said) == 1)
+
+    # Right to left: every part stands where a mirror would show it.
+    place = """(rtl) => { const all = innerWidth; return ['.ak-top h1', '.ak-top .ak-actions', '.ak-state', '.ak-kv dt', '.ak-kv dd', '.ak-pill.is-wait', '.ak-when', '.ak-caret', '.ak-mark', '.ak-tick'].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return Math.round(rtl ? all - r.right : r.left); }); }"""
+    sides = """() => { const s = (q, p) => getComputedStyle(document.querySelector(q), p); return [s('.wrap.ak').marginRight, s('select').paddingLeft, s('.ak-table th').textAlign, s('.form-table th').textAlign, s('.ak-switch', '::before').right, s('.ak-code').direction]; }"""
+    for w in (1280, 390):
+        g.set_viewport_size({"width": w, "height": 900})
+        g.goto(URL)
+        g.reload()
+        ltr = g.evaluate(place, False)
+        g.evaluate("document.documentElement.dir = 'rtl'")
+        check(f"right to left is the mirror of left to right in {w} px", g.evaluate(place, True) == ltr)
+        check(f"and nothing sticks out in {w} px", g.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+    g.evaluate("document.querySelector('style').remove()")  # The demo page sets the outer space of the screen itself.
+    check("the space at the menu, the room of a list, the sides of a table and a switch are mirrored too", g.evaluate(sides) == ["-10px", "30px", "start", "start", "19px", "ltr"])
+
+    # A Windows contrast theme: what was only a background or a shadow is there. A screenshot of Playwright drops the forced colors, so this reads the styles.
+    f = b.new_context(forced_colors="active", viewport={"width": 1280, "height": 900}).new_page()
+    f.goto(URL + "#setup")
+    f.reload()
+    look = f.evaluate("""() => { const s = (q, p) => getComputedStyle(document.querySelector(q), p); const page = s('.wrap.ak').backgroundColor;
+        const on = [s('.ak-switch').backgroundColor, s('.ak-switch', '::before').backgroundColor]; document.querySelector('.ak-switch').click(); document.querySelector('.ak-switch').style.transition = 'none';
+        return { page, on, off: [s('.ak-switch').borderTopWidth, s('.ak-switch', '::before').backgroundColor], caret: s('.ak-caret', '::before').backgroundColor, mark: s('.ak-mark', '::before').backgroundColor, net: s('.ak-net').backgroundColor,
+            tab: s('.ak-tabs [aria-current]').borderBottomWidth, part: s('.ak-sections [aria-pressed=true]').borderTopWidth, other: s('.ak-sections [aria-pressed=false]').borderTopWidth, card: s('.ak-box').borderTopWidth }; }""")
+    check("a contrast theme shows a switch, and whether it is on", look["on"][0] not in (look["page"], look["on"][1]) and look["off"][0] == "1px" and look["off"][1] != look["page"])
+    check("and arrows, icons and logos", look["page"] not in (look["caret"], look["mark"], look["net"]))
+    check("and the open tab, the open part and the edge of a card", [look["tab"], look["part"], look["other"], look["card"]] == ["3px", "2px", "0px", "1px"])
+    check("no errors in all of it", not errors or print(errors))
 
     for w in (320, 375, 768, 1000, 1280):
         g.set_viewport_size({"width": w, "height": 900})
